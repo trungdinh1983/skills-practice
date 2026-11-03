@@ -17,7 +17,65 @@
 
 # Output ==============================================
 
+# Problem =============================================
+# 142.Decode the given sequence to construct minimum number without repeated digits : Decode a given sequence to construct a minimum number without repeated digits
+# Given a sequence of length <= 8 consisting of I and D, where I denotes the increasing sequence and D denotes the decreasing sequence, decode the sequence to construct a minimum number without repeated digits.
+#
+# For example,
+#
+# sequence        output
+# IIDDIDID  ——>  125437698
+# IDIDII    ——>  1325467
+# DDDD      ——>  54321
+# IIII      ——>  12345
 
+# Solution ============================================
+
+def find_minimum_number(sequence):
+    result = ""                                   # This text will hold the final number
+    waiting_digits = []                           # This list holds digits waiting to be added
+    for position in range(len(sequence) + 1):     # Go one step past the end of the sequence
+        waiting_digits.append(position + 1)       # Add the next new digit to the waiting list
+        if position == len(sequence) or sequence[position] == "I":
+            while len(waiting_digits) > 0:        # Empty the waiting list
+                result = result + str(waiting_digits.pop())  # Take the last digit added first
+    return result
+
+test_sequences = ["IIDDIDID", "IDIDII", "DDDD", "IIII"]
+for sequence in test_sequences:
+    print(sequence, "-->", find_minimum_number(sequence))
+
+# Comment =============================================
+# A sequence with a certain number of letters needs one more digit than the number of letters.
+# We go through each position and add the next digit, starting from 1, to a waiting list.
+# The letter D means the numbers must go down.
+# So when we see D, we keep the digit waiting.
+# The letter I means the numbers must go up.
+# So when we see I, or when we reach the end, we empty the waiting list.
+# We empty it from the last digit added to the first digit added.
+# This puts the waiting digits in reverse order, which makes them go down.
+# Because we always use the smallest digits first, the final number is the smallest possible.
+# No digit is ever repeated, because each digit is added only one time.
+
+# Math/Calculations ===================================
+# Example: the sequence "IIDDIDID" has 8 letters, so we use the digits 1 to 9.
+# Position 0, letter I: add 1, empty the list. Result is 1
+# Position 1, letter I: add 2, empty the list. Result is 12
+# Position 2, letter D: add 3, keep waiting. Waiting list is 3
+# Position 3, letter D: add 4, keep waiting. Waiting list is 3, 4
+# Position 4, letter I: add 5, empty the list as 5, 4, 3. Result is 12543
+# Position 5, letter D: add 6, keep waiting. Waiting list is 6
+# Position 6, letter I: add 7, empty the list as 7, 6. Result is 1254376
+# Position 7, letter D: add 8, keep waiting. Waiting list is 8
+# Position 8, the end: add 9, empty the list as 9, 8. Result is 125437698
+# Each digit is added one time and removed one time.
+# So the work grows in a straight line with the length of the sequence.
+
+# Output ==============================================
+# IIDDIDID --> 125437698
+# IDIDII --> 1325467
+# DDDD --> 54321
+# IIII --> 12345
 # Problem =============================================
 # 141.Combinations of words formed by replacing given numbers with corresponding alphabets : Given a set of single-digit positive numbers, find all possible combinations of words formed by replacing the continuous digits with corresponding character in the English alphabet, i.e., subset {1} can be replaced by A, {2} can be replaced by B, {1, 0} can be replaced by J, {2, 1} can be replaced by U, etc.
 #
