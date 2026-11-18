@@ -16,7 +16,105 @@
 
 
 # Output ==============================================
+# Problem =============================================
+# 143. Find all combinations of elements satisfying given constraints
+# Given a positive number n, find all combinations of 2×n elements such that
+# every element from 1 to n appears exactly twice and the distance between its
+# two appearances is exactly equal to the value of the element.
+#
+# For example,
+#
+# Input: n = 3
+# Output:
+# 3 1 2 1 3 2
+# 2 3 1 2 1 3
+#
+# Input: n = 4
+# Output:
+# 4 1 3 1 2 4 3 2
+# 2 3 4 2 1 3 1 4
+#
+# Input: n = 7
+# Output:
+# 1 7 1 2 5 6 2 3 4 7 5 3 6 4
+# 5 1 7 1 6 2 5 4 2 3 7 6 4 3
+# 4 1 7 1 6 4 2 5 3 2 7 6 3 5
+# ……
+# Total 52 configurations possible.
+# Note that no combination of elements is possible for some values of n like 2, 5, 6, etc.
 
+# Solution ============================================
+
+# This function places the numbers one at a time, starting with the biggest number.
+def place_numbers(number, answer):
+    # If every number is placed, print the full answer and count it as one combination.
+    if number == 0:
+        text = ""
+        for item in answer:
+            text = text + str(item) + " "
+        print(text)
+        return 1
+    count = 0
+    # Try every starting spot for the first copy of the number.
+    for first in range(len(answer)):
+        # The second copy must have exactly "number" items between the two copies.
+        second = first + number + 1
+        # Only use these spots if they are inside the list and both are empty.
+        if second < len(answer) and answer[first] == 0 and answer[second] == 0:
+            answer[first] = number
+            answer[second] = number
+            # Now place the next smaller number.
+            count = count + place_numbers(number - 1, answer)
+            # Remove the number so the next spot can be tried.
+            answer[first] = 0
+            answer[second] = 0
+    return count
+
+n = 3
+# Make an empty list with 2 times n spots. Zero means the spot is empty.
+empty_list = [0] * (2 * n)
+total = place_numbers(n, empty_list)
+print("Total combinations:", total)
+
+# Comment =============================================
+# This method is called backtracking.
+# We put the biggest number in the list first, because it has the fewest places it can go.
+# Then we put the next number in, and keep going down to 1.
+# If a number does not fit anywhere, we go back one step and try another spot.
+# When all the numbers from 1 to n are placed, we have found one combination.
+# "Distance" here means how many items sit between the two copies.
+# Example: in 3 1 2 1 3 2, the two copies of 3 have three items between them (1 2 1).
+# So if the first copy is at position "first", the second copy is at first + number + 1.
+# We keep track of how many combinations we found and print the total at the end.
+
+# Math/Calculations ===================================
+# For n = 3, the list has 2 times 3 = 6 spots, numbered 0 to 5.
+# Place 3 at spot 0. The second 3 goes at 0 + 3 + 1 = 4.
+# List: 3 _ _ _ 3 _
+# Place 2 at spot 2. The second 2 goes at 2 + 2 + 1 = 5.
+# List: 3 _ 2 _ 3 2
+# Place 1 at spot 1. The second 1 goes at 1 + 1 + 1 = 3.
+# List: 3 1 2 1 3 2   This is the first answer.
+# Going back, we place 3 at spot 1 and spot 5 instead, and that gives 2 3 1 2 1 3.
+# A solution can only exist when n divided by 4 leaves a remainder of 0 or 3.
+# That is why n = 2, 5, and 6 have no answers, but n = 3, 4, and 7 do.
+# Number of combinations found by the code:
+# n = 3 gives 2, n = 4 gives 2, n = 7 gives 52, n = 8 gives 300.
+
+# Output ==============================================
+# For n = 3:
+# 3 1 2 1 3 2
+# 2 3 1 2 1 3
+# Total combinations: 2
+#
+# For n = 4 (change n = 3 to n = 4):
+# 4 1 3 1 2 4 3 2
+# 2 3 4 2 1 3 1 4
+# Total combinations: 2
+#
+# For n = 7 (change n = 3 to n = 7):
+# This prints 52 lines of answers.
+# Total combinations: 52
 # Problem =============================================
 # 142.Decode the given sequence to construct minimum number without repeated digits : Decode a given sequence to construct a minimum number without repeated digits
 # Given a sequence of length <= 8 consisting of I and D, where I denotes the increasing sequence and D denotes the decreasing sequence, decode the sequence to construct a minimum number without repeated digits.
