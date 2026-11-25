@@ -1,14 +1,14 @@
-#Write the answer in a format I copy to Python file, putting all non‑code inside comments under five headings—Problem, Solution, Comment, Math/Calculations, and Output—in that exact order. Explain everything in full words (no abbreviations) so a beginner can follow, this include codes. MAke sure code is beginner-friendly, no advanced Python features, and no abbreviations in comments. Use simple words and short sentences. Do not use any special characters like emojis or markdown formatting. Keep solution as condense as possible with shortest amount of line possible
+# Write the answer in a format I copy to Python file, putting all non‑code inside comments under five headings—Problem, Solution, Comment, Math/Calculations, and Output—in that exact order. Explain everything in full words (no abbreviations) so a beginner can follow, this include codes. MAke sure code is beginner-friendly, no advanced Python features, and no abbreviations in comments. Use simple words and short sentences. Do not use any special characters like emojis or markdown formatting. Keep solution as condense as possible with shortest amount of line possible
 # Problem =============================================
-#Keep exact problem text and do not change wording: 
+# Keep exact problem text and do not change wording:
 #
 # Solution============================================
 
 # Problem =============================================
-#Keep exact problem text, if not in problem form, please generate simplify coding  problem and do not change wording: 
+# Keep exact problem text, if not in problem form, please generate simplify coding  problem and do not change wording:
 
 # Solution============================================
-#provide simplified and easily understand code solution for the problem above. Keep code as short as possible. Write code in long form so it is easy to understand from perspective beginner coder to understand with short comments explaining each step. Avoid advanced Ruby features and keep code beginner-friendly.
+# provide simplified and easily understand code solution for the problem above. Keep code as short as possible. Write code in long form so it is easy to understand from perspective beginner coder to understand with short comments explaining each step. Avoid advanced Ruby features and keep code beginner-friendly.
 # Comment =============================================
 
 
@@ -16,6 +16,73 @@
 
 
 # Output ==============================================
+# Problem =============================================
+# 144.Find Missing Term in a Sequence in log(n) time : Given a sequence of n numbers such that the difference between the consecutive terms is constant, find the missing term in logarithmic time. Assume that the first and last elements are always part of the input sequence and the missing number lies between index 1 to n-1.
+#
+# For example,
+#
+# Input:  [5, 7, 9, 11, 15]
+# Output: The missing term is 13
+#
+# Input:  [1, 4, 7, 13, 16]
+# Output: The missing term is 10
+
+
+# Solution ============================================
+def find_missing_term(numbers):
+    low = 0  # Start of the search area
+    high = len(numbers) - 1  # End of the search area
+    difference = (numbers[high] - numbers[low]) // len(
+        numbers
+    )  # Find the constant gap between terms
+    while low < high:  # Keep searching until the search area is one spot
+        middle = (low + high) // 2  # Find the middle position
+        if (
+            numbers[middle] == numbers[0] + middle * difference
+        ):  # Middle value is correct, so the missing term is to the right
+            low = middle + 1
+        else:  # Middle value is wrong, so the missing term is here or to the left
+            high = middle
+    return numbers[0] + low * difference  # Build the missing term from the first number
+
+
+print("The missing term is", find_missing_term([5, 7, 9, 11, 15]))
+print("The missing term is", find_missing_term([1, 4, 7, 13, 16]))
+
+# Comment =============================================
+# The full sequence should have one more number than the list we are given.
+# So the full sequence has n plus 1 numbers, and n gaps between the first and last number.
+# That is why we divide the total distance by the length of the list to get the gap.
+# If nothing were missing, the number at position i would be the first number plus i times the gap.
+# Before the missing spot, every number matches this rule.
+# After the missing spot, every number does not match this rule.
+# Binary search finds the first position where the rule breaks.
+# Each loop cuts the search area in half, so the time is logarithmic.
+# The code uses whole number division because the gap is always a whole number for these inputs.
+# The code also works when the sequence goes down, such as 20, 15, 5, 0.
+
+# Math/Calculations ===================================
+# Example 1: numbers are 5, 7, 9, 11, 15
+# Gap is (15 minus 5) divided by 5, which is 10 divided by 5, which equals 2
+# Step 1: low is 0, high is 4, middle is 2
+#         Expected value is 5 plus 2 times 2, which is 9. Actual value is 9. They match, so low becomes 3
+# Step 2: low is 3, high is 4, middle is 3
+#         Expected value is 5 plus 3 times 2, which is 11. Actual value is 11. They match, so low becomes 4
+# Step 3: low is 4, high is 4, so the loop stops
+# Missing term is 5 plus 4 times 2, which equals 13
+#
+# Example 2: numbers are 1, 4, 7, 13, 16
+# Gap is (16 minus 1) divided by 5, which is 15 divided by 5, which equals 3
+# Step 1: low is 0, high is 4, middle is 2
+#         Expected value is 1 plus 2 times 3, which is 7. Actual value is 7. They match, so low becomes 3
+# Step 2: low is 3, high is 4, middle is 3
+#         Expected value is 1 plus 3 times 3, which is 10. Actual value is 13. They do not match, so high becomes 3
+# Step 3: low is 3, high is 3, so the loop stops
+# Missing term is 1 plus 3 times 3, which equals 10
+
+# Output ==============================================
+# The missing term is 13
+# The missing term is 10
 # Problem =============================================
 # 143. Find all combinations of elements satisfying given constraints
 # Given a positive number n, find all combinations of 2×n elements such that
@@ -45,6 +112,7 @@
 
 # Solution ============================================
 
+
 # This function places the numbers one at a time, starting with the biggest number.
 def place_numbers(number, answer):
     # If every number is placed, print the full answer and count it as one combination.
@@ -69,6 +137,7 @@ def place_numbers(number, answer):
             answer[first] = 0
             answer[second] = 0
     return count
+
 
 n = 3
 # Make an empty list with 2 times n spots. Zero means the spot is empty.
@@ -129,15 +198,23 @@ print("Total combinations:", total)
 
 # Solution ============================================
 
+
 def find_minimum_number(sequence):
-    result = ""                                   # This text will hold the final number
-    waiting_digits = []                           # This list holds digits waiting to be added
-    for position in range(len(sequence) + 1):     # Go one step past the end of the sequence
-        waiting_digits.append(position + 1)       # Add the next new digit to the waiting list
+    result = ""  # This text will hold the final number
+    waiting_digits = []  # This list holds digits waiting to be added
+    for position in range(
+        len(sequence) + 1
+    ):  # Go one step past the end of the sequence
+        waiting_digits.append(
+            position + 1
+        )  # Add the next new digit to the waiting list
         if position == len(sequence) or sequence[position] == "I":
-            while len(waiting_digits) > 0:        # Empty the waiting list
-                result = result + str(waiting_digits.pop())  # Take the last digit added first
+            while len(waiting_digits) > 0:  # Empty the waiting list
+                result = result + str(
+                    waiting_digits.pop()
+                )  # Take the last digit added first
     return result
+
 
 test_sequences = ["IIDDIDID", "IDIDII", "DDDD", "IIII"]
 for sequence in test_sequences:
@@ -182,6 +259,7 @@ for sequence in test_sequences:
 # Input:  digits[] = { 1, 2, 2 }Output: ABB, AV, LB {1, 2, 2} = ABB{1, 22} = AV{12, 2} = LB  Input:  digits[] = { 1, 2, 2, 1 }Output: ABBA, ABU, AVA, LBA, LU {1, 2, 2, 1} = ABBA{1, 2, 21} = ABU{1, 22, 1} = AVA{12, 2, 1} = LBA{12, 21} = LU
 
 # Solution ============================================
+
 
 # This function builds every possible word, one letter at a time.
 # digits is the list of numbers.
@@ -325,6 +403,7 @@ print("Longest alternating subsequence length:", max(going_up, going_down))
 
 # Solution ============================================
 
+
 def count_ways(coins, target):
     # Make a list where position number holds the number of ways to make that amount
     ways = [0] * (target + 1)
@@ -338,6 +417,7 @@ def count_ways(coins, target):
             ways[amount] = ways[amount] + ways[amount - coin]
     # The last position holds the answer for the target amount
     return ways[target]
+
 
 print("The total number of ways is", count_ways([1, 3, 5, 7], 8))
 print("The total number of ways is", count_ways([1, 2, 3], 4))
@@ -395,6 +475,7 @@ print("The total number of ways is", count_ways([1, 2, 3], 4))
 
 # Solution ============================================
 
+
 def find_minimum_coins(coins, desired_change):
     # Make a list with one spot for every amount from 0 up to the desired change.
     # Each spot will hold the fewest coins needed for that amount.
@@ -410,7 +491,10 @@ def find_minimum_coins(coins, desired_change):
         for coin in coins:
             # The coin can only be used if it is not bigger than the amount.
             # If using it gives fewer coins than we have now, save the new smaller count.
-            if coin <= amount and minimum_coins[amount - coin] + 1 < minimum_coins[amount]:
+            if (
+                coin <= amount
+                and minimum_coins[amount - coin] + 1 < minimum_coins[amount]
+            ):
                 minimum_coins[amount] = minimum_coins[amount - coin] + 1
 
     # If the count is still too big, the change cannot be made with these coins.
@@ -497,6 +581,7 @@ print("Desired change 18, minimum coins:", find_minimum_coins(coins, 18))
 # 2, 1, 1       (5 + 1 + 1) = 7
 # 1, 1, 1, 1    (1 + 1 + 1 + 1) = 4
 
+
 # Solution ============================================
 def cut_rod(prices, rod_length):
     # best_profit at position k holds the most money we can make from a rod of length k
@@ -508,7 +593,9 @@ def cut_rod(prices, rod_length):
         # Try every possible size for the first piece
         for piece_length in range(1, current_length + 1):
             # Money from this piece plus the best money from the rest of the rod
-            profit = prices[piece_length - 1] + best_profit[current_length - piece_length]
+            profit = (
+                prices[piece_length - 1] + best_profit[current_length - piece_length]
+            )
             # Keep this choice if it beats the best one found so far
             if profit > best_profit[current_length]:
                 best_profit[current_length] = profit
@@ -520,6 +607,7 @@ def cut_rod(prices, rod_length):
         pieces.append(first_cut[remaining])
         remaining = remaining - first_cut[remaining]
     return best_profit[rod_length], pieces
+
 
 # The price at position 0 is for a piece of length 1, position 1 is for length 2, and so on
 prices = [1, 5, 8, 9, 10, 17, 17, 20]
@@ -573,7 +661,7 @@ print("Pieces:", pieces)
 # Maximum profit: 10
 # Pieces: [2, 2]
 # Problem =============================================
-# 136.Minimum Sum Partition problem. 
+# 136.Minimum Sum Partition problem.
 # Given a set of positive integers S, partition set S into two subsets, S1 and S2, such that the difference between the sum of elements in S1 and S2 is minimized. The solution should return the minimum absolute difference between the sum of elements of two partitions.
 #
 # For example, consider S = {10, 20, 15, 5, 25}.
@@ -587,6 +675,7 @@ print("Pieces:", pieces)
 # S1 = {10, 25}S2 = {20, 15, 5}
 
 # Solution ============================================
+
 
 def minimum_difference(numbers):
     # Add up every number in the list.
@@ -610,6 +699,7 @@ def minimum_difference(numbers):
             best = amount
     # One group has best. The other group has total minus best. Return the gap between them.
     return total - 2 * best
+
 
 print(minimum_difference([10, 20, 15, 5, 25]))
 
@@ -660,6 +750,7 @@ print(minimum_difference([10, 20, 15, 5, 25]))
 # Input: A = { 7, 3, 2, 5, 8 }k = 14 Output: Subset with the given sum exists Subset { 7, 2, 5 } sums to 14
 
 # Solution============================================
+
 
 def subset_sum_exists(numbers, target):
     # This list remembers which totals we can already build.
@@ -746,6 +837,7 @@ else:
 
 # Solution============================================
 
+
 def can_partition(numbers):
     # Add every number in the list together.
     total = sum(numbers)
@@ -830,12 +922,13 @@ print(can_partition([1, 2, 3, 5]))
 
 # Solution============================================
 
+
 def maximize_expression(numbers):
     # Start every best value at negative infinity, which means "nothing found yet".
-    value_after_one = float("-inf")    # best value of (minus A[p])
-    value_after_two = float("-inf")    # best value of (A[q] minus A[p])
+    value_after_one = float("-inf")  # best value of (minus A[p])
+    value_after_two = float("-inf")  # best value of (A[q] minus A[p])
     value_after_three = float("-inf")  # best value of (minus A[r] plus A[q] minus A[p])
-    value_after_four = float("-inf")   # best value of the complete expression
+    value_after_four = float("-inf")  # best value of the complete expression
 
     for current_number in numbers:
         # Update from the last part to the first part.
@@ -941,6 +1034,7 @@ print(maximize_expression(array_of_numbers))
 
 # Solution============================================
 
+
 def find_best_knapsack_value(value_list, weight_list, weight_limit):
     # Count how many items we have in total.
     number_of_items = len(value_list)
@@ -960,7 +1054,10 @@ def find_best_knapsack_value(value_list, weight_list, weight_limit):
             # Second choice: take this item, but only if it fits in the space we have.
             if weight_list[item_number - 1] <= space_left:
                 space_after_taking = space_left - weight_list[item_number - 1]
-                value_when_taking = value_list[item_number - 1] + table[item_number - 1][space_after_taking]
+                value_when_taking = (
+                    value_list[item_number - 1]
+                    + table[item_number - 1][space_after_taking]
+                )
 
                 # Keep the larger of the two choices.
                 if value_when_taking > best_value:
@@ -1060,6 +1157,7 @@ print("Knapsack value is", answer)
 
 # Solution============================================
 
+
 def make_empty_table(size):
     # Build a square table of the given size and fill every cell with the number zero.
     table = []
@@ -1105,7 +1203,9 @@ def find_best_order(dimensions):
                 right_cost = cost_table[cut + 1][end]
 
                 # Multiplying the left result by the right result costs this many operations.
-                joining_cost = dimensions[start] * dimensions[cut + 1] * dimensions[end + 1]
+                joining_cost = (
+                    dimensions[start] * dimensions[cut + 1] * dimensions[end + 1]
+                )
 
                 total_cost = left_cost + right_cost + joining_cost
 
@@ -1201,6 +1301,7 @@ print("Best parenthesization:", best_grouping)
 
 
 # Solution============================================
+
 
 def find_minimum_and_maximum(numbers):
     # If the list has no numbers, there is nothing to find
@@ -1326,6 +1427,7 @@ print("The maximum array element is", maximum_value)
 
 # Solution============================================
 
+
 def maximum_crossing_sum(numbers, left_index, middle_index, right_index):
     # This function finds the best sum of a piece that must touch the middle.
     # First we walk from the middle toward the left and keep the best total.
@@ -1361,7 +1463,9 @@ def maximum_subarray_sum(numbers, left_index, right_index):
     # Best sum that stays inside the right half.
     right_answer = maximum_subarray_sum(numbers, middle_index + 1, right_index)
     # Best sum that crosses over the middle line.
-    crossing_answer = maximum_crossing_sum(numbers, left_index, middle_index, right_index)
+    crossing_answer = maximum_crossing_sum(
+        numbers, left_index, middle_index, right_index
+    )
 
     # The true answer is the largest of these three choices.
     return max(left_answer, right_answer, crossing_answer)
@@ -1454,6 +1558,7 @@ print("The maximum sum of the subarray is", answer)
 # Input : [10, 8, 6, 5, 3, 2]
 # Output: The peak element is 10
 
+
 # Solution ============================================
 def find_peak_element(numbers):
     # Set the search range from the first position to the last position
@@ -1471,6 +1576,7 @@ def find_peak_element(numbers):
             high_position = middle_position
     # When the range narrows to one element, that element is a peak
     return numbers[low_position]
+
 
 # Test the function with three example arrays
 print("The peak element is", find_peak_element([8, 9, 10, 2, 5, 6]))
@@ -1511,6 +1617,7 @@ print("The peak element is", find_peak_element([10, 8, 6, 5, 3, 2]))
 #
 # Input:  nums[] = [0, 0, 0, 0, 1, 1, 1] Output: The total number of 1's present is 3
 # Input:  nums[] = [0, 0, 1, 1, 1, 1, 1] Output: The total number of 1's present is 5
+
 
 # Solution============================================
 def count_ones(nums):
@@ -1564,6 +1671,7 @@ print("The total number of 1's present is", total_ones)
 # value in this array and return its index. The search must run in
 # order log n time, which means we need to use a binary search idea
 # instead of checking every single number one by one.
+
 
 # Solution============================================
 def search_nearly_sorted(numbers, target):
@@ -1633,6 +1741,7 @@ print(search_nearly_sorted([2, 1, 4, 3, 6, 5, 8, 7], 8))
 # 125. Find Floor and Ceil of a number in a sorted array
 # Solution ============================================
 
+
 def find_floor_and_ceil(arr, target):
     # arr is the sorted list of numbers we are searching through
     # target is the number we want to find the floor and ceil for
@@ -1667,12 +1776,13 @@ def find_floor_and_ceil(arr, target):
             return arr[mid], arr[mid]
         elif arr[mid] < target:
             floor_value = arr[mid]  # arr[mid] is a candidate for floor
-            low = mid + 1           # Search the right half
+            low = mid + 1  # Search the right half
         else:
-            ceil_value = arr[mid]   # arr[mid] is a candidate for ceil
-            high = mid - 1          # Search the left half
+            ceil_value = arr[mid]  # arr[mid] is a candidate for ceil
+            high = mid - 1  # Search the left half
 
     return floor_value, ceil_value
+
 
 arr = [1, 2, 4, 6, 10, 12, 14]
 target = 7
@@ -1705,6 +1815,7 @@ print("Ceil:", ceil_value)
 # 124. Find smallest missing element from a sorted array
 # Solution ============================================
 
+
 def find_smallest_missing(arr):
     # Start by assuming the missing number is 0
     missing = 0
@@ -1717,6 +1828,7 @@ def find_smallest_missing(arr):
 
     # Return the first number that was never found
     return missing
+
 
 arr = [0, 1, 2, 3, 5, 6]
 result = find_smallest_missing(arr)
@@ -1746,42 +1858,46 @@ print(result)
 # 123. Count occurrences of a number in a sorted array with duplicates
 # Solution ============================================
 
+
 def find_first(array, target):
     left = 0
     right = len(array) - 1
     result = -1
     while left <= right:
-        mid = (left + right) // 2        # find the middle index
+        mid = (left + right) // 2  # find the middle index
         if array[mid] == target:
-            result = mid                  # save this position
-            right = mid - 1              # keep searching left
+            result = mid  # save this position
+            right = mid - 1  # keep searching left
         elif array[mid] < target:
             left = mid + 1
         else:
             right = mid - 1
     return result
+
 
 def find_last(array, target):
     left = 0
     right = len(array) - 1
     result = -1
     while left <= right:
-        mid = (left + right) // 2        # find the middle index
+        mid = (left + right) // 2  # find the middle index
         if array[mid] == target:
-            result = mid                  # save this position
-            left = mid + 1               # keep searching right
+            result = mid  # save this position
+            left = mid + 1  # keep searching right
         elif array[mid] < target:
             left = mid + 1
         else:
             right = mid - 1
     return result
 
+
 def count_occurrences(array, target):
-    first = find_first(array, target)    # find where target starts
+    first = find_first(array, target)  # find where target starts
     if first == -1:
-        return 0                         # target not found at all
-    last = find_last(array, target)      # find where target ends
-    return last - first + 1             # count = last position minus first position plus one
+        return 0  # target not found at all
+    last = find_last(array, target)  # find where target ends
+    return last - first + 1  # count = last position minus first position plus one
+
 
 array = [1, 2, 2, 2, 3, 4, 5]
 target = 2
@@ -1811,35 +1927,37 @@ print(count)
 
 # Solution ============================================
 
+
 def find_occurrence(array, target, find_first):
     result = -1
     low = 0
     high = len(array) - 1
 
     while low <= high:
-        mid = (low + high) // 2      # find the middle index
+        mid = (low + high) // 2  # find the middle index
 
         if array[mid] == target:
-            result = mid             # save this position as a valid answer
+            result = mid  # save this position as a valid answer
             if find_first:
-                high = mid - 1       # keep searching left for first occurrence
+                high = mid - 1  # keep searching left for first occurrence
             else:
-                low = mid + 1        # keep searching right for last occurrence
+                low = mid + 1  # keep searching right for last occurrence
         elif array[mid] < target:
-            low = mid + 1            # target is in the right half
+            low = mid + 1  # target is in the right half
         else:
-            high = mid - 1           # target is in the left half
+            high = mid - 1  # target is in the left half
 
     return result
+
 
 numbers = [1, 3, 5, 5, 5, 7, 9]
 target = 5
 
 first = find_occurrence(numbers, target, find_first=True)
-last  = find_occurrence(numbers, target, find_first=False)
+last = find_occurrence(numbers, target, find_first=False)
 
 print("First occurrence of", target, "is at index:", first)
-print("Last occurrence of",  target, "is at index:", last)
+print("Last occurrence of", target, "is at index:", last)
 
 # Comment =============================================
 # We use binary search to find the target number.
