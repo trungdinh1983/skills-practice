@@ -16,6 +16,97 @@
 
 
 # Output ==============================================
+
+# Problem =============================================
+# 145.Print all distinct Subsets of a given Set: Given a set S, generate all distinct subsets of it, i.e., find distinct power set of set S. A power set of any set S is the set of all subsets of S, including the empty set and S itself.
+#
+# For example, if S is set {x, y, x}, then the subsets of S are:
+#
+# {} (also known as the empty set or the null set).
+# {x}
+# {y}
+# {x}
+# {x, y}
+# {x, x}
+# {y, x}
+# {x, y, x}
+# Therefore, distinct subsets in the power set of S are: {{}, {x}, {y}, {x, y}, {x, x}, {x, y, x}}.
+
+# Solution ============================================
+# Start with the given set of letters.
+input_set = ["x", "y", "x"]
+
+# Sort the letters so that the same letters sit next to each other.
+# This makes {x, y} and {y, x} look exactly the same, so we can spot repeats.
+input_set.sort()
+
+# Start the answer list with only the empty subset.
+all_subsets = [[]]
+
+# Go through each letter one at a time.
+for element in input_set:
+    # This list holds the new subsets we make with the current letter.
+    new_subsets = []
+    # Add the current letter to the end of every subset we already have.
+    for subset in all_subsets:
+        new_subset = subset + [element]
+        # Keep the new subset only if we have not seen it before.
+        if new_subset not in all_subsets:
+            new_subsets.append(new_subset)
+    # Put the new subsets together with the old subsets.
+    all_subsets = all_subsets + new_subsets
+
+# Print every distinct subset on its own line.
+for subset in all_subsets:
+    print(subset)
+
+# Comment =============================================
+# The main idea is to build the subsets step by step.
+# We start with the empty subset.
+# For each letter, we copy every subset we already have and add the letter to the copy.
+# Sorting first is the key step.
+# After sorting, every subset is built in the same order.
+# So two subsets with the same letters always look exactly the same.
+# This lets the simple check "not in all_subsets" find and skip repeats.
+# Without sorting, {x, y} and {y, x} could both be kept by mistake.
+# This method is easy to read, but the repeat check gets slow on very large sets.
+# For small sets like this one, it works well.
+
+# Math/Calculations ===================================
+# The set has 3 letters, so there are 2 to the power of 3 = 8 subsets in total.
+# Some of those 8 subsets are repeats because the letter x appears twice.
+#
+# After sorting, the set is [x, x, y].
+#
+# Step 0: start with the empty subset.
+#   all_subsets = [ [] ]
+#
+# Step 1: letter x
+#   [] plus x gives [x], which is new, so keep it.
+#   all_subsets = [ [], [x] ]
+#
+# Step 2: letter x again
+#   [] plus x gives [x], which we already have, so skip it.
+#   [x] plus x gives [x, x], which is new, so keep it.
+#   all_subsets = [ [], [x], [x, x] ]
+#
+# Step 3: letter y
+#   [] plus y gives [y], which is new.
+#   [x] plus y gives [x, y], which is new.
+#   [x, x] plus y gives [x, x, y], which is new.
+#   all_subsets = [ [], [x], [x, x], [y], [x, y], [x, x, y] ]
+#
+# Total distinct subsets = 6.
+# Removed repeats = 8 minus 6 = 2. These are the second {x} and {y, x}.
+
+# Output ==============================================
+# []
+# ['x']
+# ['x', 'x']
+# ['y']
+# ['x', 'y']
+# ['x', 'x', 'y']
+
 # Problem =============================================
 # 144.Find Missing Term in a Sequence in log(n) time : Given a sequence of n numbers such that the difference between the consecutive terms is constant, find the missing term in logarithmic time. Assume that the first and last elements are always part of the input sequence and the missing number lies between index 1 to n-1.
 #
