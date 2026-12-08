@@ -17,6 +17,90 @@
 
 # Output ==============================================
 
+
+# Problem =============================================
+# 146.Find Floor and Ceil of a number in a sorted array (Recursive solution) :  Given a sorted integer array, find the floor and ceiling of a given number in it. The floor and ceiling map the given number to the largest previous or the smallest following integer in the array.
+# More precisely, for a number `x`, `floor(x)` is the largest integer in the array less than or equal to `x`, and `ceil(x)` is the smallest integer in the array greater than or equal to `x`. If the floor or ceil doesn’t exist, consider it to be -1. For example,
+# Input: nums = [1, 4, 6, 8, 9]Number: 0 to 10 Output: Number 0 —> ceiling is 1, floor is -1Number 1 —> ceiling is 1, floor is 1Number 2 —> ceiling is 4, floor is 1Number 3 —> ceiling is 4, floor is 1Number 4 —> ceiling is 4, floor is 4Number 5 —> ceiling is 6, floor is 4Number 6 —> ceiling is 6, floor is 6Number 7 —> ceiling is 8, floor is 6Number 8 —> ceiling is 8, floor is 8Number 9 —> ceiling is 9, floor is 9Number 10 —> ceiling is -1, floor is 9
+
+
+# Solution ============================================
+# This function looks at the middle of the list, then calls itself on one half.
+# It remembers the best floor and the best ceiling found so far.
+def find_floor_and_ceiling(numbers, target, low, high, floor_value, ceiling_value):
+    # Stop when the search range is empty. Return the best answers found.
+    if low > high:
+        return floor_value, ceiling_value
+    # Find the middle position of the current range.
+    middle = (low + high) // 2
+    # If the middle number equals the target, it is both the floor and the ceiling.
+    if numbers[middle] == target:
+        return target, target
+    # If the middle number is smaller, it is a possible floor. Search the right half.
+    if numbers[middle] < target:
+        return find_floor_and_ceiling(
+            numbers, target, middle + 1, high, numbers[middle], ceiling_value
+        )
+    # Otherwise the middle number is bigger, so it is a possible ceiling. Search the left half.
+    return find_floor_and_ceiling(
+        numbers, target, low, middle - 1, floor_value, numbers[middle]
+    )
+
+
+numbers = [1, 4, 6, 8, 9]
+# Check every number from 0 to 10.
+for number in range(0, 11):
+    # Start with the whole list, and with -1 as the floor and ceiling.
+    floor_value, ceiling_value = find_floor_and_ceiling(
+        numbers, number, 0, len(numbers) - 1, -1, -1
+    )
+    print(f"Number {number} -> ceiling is {ceiling_value}, floor is {floor_value}")
+
+# Comment =============================================
+# The list is already sorted, so we can use binary search.
+# Binary search means we check the middle number and throw away half of the list each time.
+# The function is recursive. That means it calls itself on a smaller part of the list.
+# The value low is the first position we still need to check.
+# The value high is the last position we still need to check.
+# When the middle number is smaller than the target, it could be the floor.
+# We save it and keep looking to the right for a bigger one that is still not too big.
+# When the middle number is bigger than the target, it could be the ceiling.
+# We save it and keep looking to the left for a smaller one that is still big enough.
+# If we never find a floor or a ceiling, the starting value of -1 is returned.
+# The program checks about log base 2 of n numbers for each search, where n is the length of the list.
+# It also uses about log base 2 of n levels of recursion.
+
+# Math/Calculations ===================================
+# Example: numbers = [1, 4, 6, 8, 9], target = 5
+# Call 1: low = 0, high = 4, middle = (0 + 4) // 2 = 2, numbers[2] = 6
+#         6 is bigger than 5, so ceiling = 6. Search left: high = 1
+# Call 2: low = 0, high = 1, middle = (0 + 1) // 2 = 0, numbers[0] = 1
+#         1 is smaller than 5, so floor = 1. Search right: low = 1
+# Call 3: low = 1, high = 1, middle = (1 + 1) // 2 = 1, numbers[1] = 4
+#         4 is smaller than 5, so floor = 4. Search right: low = 2
+# Call 4: low = 2 is bigger than high = 1, so stop.
+# Result: floor = 4, ceiling = 6
+#
+# Example: target = 10
+# Every middle number is smaller than 10, so the ceiling is never updated.
+# The ceiling stays -1. The floor ends as 9.
+#
+# Speed: the list has 5 numbers. Half of it is removed each time.
+# 5 -> 2 -> 1 -> 0, so at most about 3 checks are needed.
+
+# Output ==============================================
+# Number 0 -> ceiling is 1, floor is -1
+# Number 1 -> ceiling is 1, floor is 1
+# Number 2 -> ceiling is 4, floor is 1
+# Number 3 -> ceiling is 4, floor is 1
+# Number 4 -> ceiling is 4, floor is 4
+# Number 5 -> ceiling is 6, floor is 4
+# Number 6 -> ceiling is 6, floor is 6
+# Number 7 -> ceiling is 8, floor is 6
+# Number 8 -> ceiling is 8, floor is 8
+# Number 9 -> ceiling is 9, floor is 9
+# Number 10 -> ceiling is -1, floor is 9
+
 # Problem =============================================
 # 145.Print all distinct Subsets of a given Set: Given a set S, generate all distinct subsets of it, i.e., find distinct power set of set S. A power set of any set S is the set of all subsets of S, including the empty set and S itself.
 #
